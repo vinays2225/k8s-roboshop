@@ -8,7 +8,7 @@ data:
   MYSQL_ALLOW_EMPTY_PASSWORD: eWVzCg==
 ---
 apiVersion: apps/v1
-kind: mysql
+kind: Deployment
 metadata:
   name: mysql
   namespace: roboshop
