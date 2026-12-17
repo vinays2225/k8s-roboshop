@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shipping
+  namespace: roboshop
+type: Opaque
+data:
+  DB_USER: "c2hpcHBpbmc="
+  DB_PASSWORD: "Um9ib1Nob3BAMQo=="
+---
+apiVersion: apps/v1
+kind: ConfigMap
+metadata:
+  name: shipping
+  namespace: roboshop
+data:
+    CART: "cart:8080"
+    DB_HOST: "mysql"
+    #DB_USER: "shipping"
+    #DB_PASSWORD: "RoboShop@1"  
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: shipping
+    tire: backend   
+spec:
+  replicas: 1
+  selector:
+    matchLables:
+      project: roboshop
+      component: shipping
+      tire: backend
+template:
+  metadata:
+    labels:
+      project: roboshop
+      component: shipping
+      tire: backend
+  spec:
+    components:
+      - name: shipping
+        image: vnreddy1234/shipping:1.0.0
+        envFrom:
+        - configMapref:
+            name: shipping
+        - secretRef:
+            name: shipping    
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping
+  lables:
+    project: roboshop
+    component: shipping
+    tire: backend
+spec:
+  selector:
+    project: roboshop
+    component: shipping
+    tire: backend
+  ports:
+    protocol: TCP
+    port: 8080
+    targetPort: 8080               

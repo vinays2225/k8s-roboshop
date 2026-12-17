@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: ConfigMap
+metadata:
+  name: cart
+  namespace: roboshop
+data:
+  REDIS_HOST: "redis"
+  CATALOGUE_HOST: "catalogue"
+  CATALOGUE_PORT: "8080" 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: cart
+    tire: backend   
+spec:
+  replicas: 1
+  selector:
+    matchLables:
+      project: roboshop
+      component: cart
+      tire: backend
+template:
+  metadata:
+    labels:
+      project: roboshop
+      component: cart
+      tire: backend
+  spec:
+    components:
+      - name: cart
+        image: vnreddy1234/cart:1.0.0
+        envFrom:
+          - configMapref:
+              name: cart
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cart
+  lables:
+    project: roboshop
+    component: cart
+    tire: backend
+spec:
+  selector:
+    project: roboshop
+    component: cart
+    tire: backend
+  ports:
+    protocol: TCP
+    port: 8080
+    targetPort: 8080               

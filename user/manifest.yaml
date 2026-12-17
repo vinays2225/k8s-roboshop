@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: ConfigMap
+metadata:
+  name: user
+  namespace: roboshop
+data:
+    MONGO_URL: "mongodb://mongodb:27017/user"
+    REDIS_URL: "redis://redis:6379"  
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: user
+    tire: backend   
+spec:
+  replicas: 1
+  selector:
+    matchLables:
+      project: roboshop
+      component: user
+      tire: backend
+template:
+  metadata:
+    labels:
+      project: roboshop
+      component: user
+      tire: backend
+  spec:
+    components:
+      - name: user
+        image: vnreddy1234/user:1.0.0
+        envFrom:
+          - configMapref:
+              name: user
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user
+  lables:
+    project: roboshop
+    component: user
+    tire: backend
+spec:
+  selector:
+    project: roboshop
+    component: user
+    tire: backend
+  ports:
+    protocol: TCP
+    port: 8080
+    targetPort: 8080               
