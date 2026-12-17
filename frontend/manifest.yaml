@@ -131,7 +131,7 @@ spec:
         component: frontend
         tire: frontend
     spec:
-      components:
+      containers:
         - name: frontend
           image: vnreddy1234/frontend:1.0.0
           volumeMounts:
