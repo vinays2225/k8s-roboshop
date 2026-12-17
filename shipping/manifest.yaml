@@ -6,7 +6,7 @@ metadata:
 type: Opaque
 data:
   DB_USER: "c2hpcHBpbmc="
-  DB_PASSWORD: "Um9ib1Nob3BAMQo=="
+  DB_PASSWORD: "Um9ib1Nob3BAMQ=="
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -42,7 +42,7 @@ spec:
         component: shipping
         tire: backend
     spec:
-      components:
+      containers:
         - name: shipping
           image: vnreddy1234/shipping:1.0.0
           envFrom:

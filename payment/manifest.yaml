@@ -45,7 +45,7 @@ spec:
         component: payment
         tire: backend
     spec:
-      components:
+      containers:
         - name: payment
           image: vnreddy1234/payment:1.0.0
           envFrom:
