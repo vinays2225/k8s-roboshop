@@ -33,7 +33,7 @@ spec:
               memory: "256Mi" 
 ---
 apiVersion: v1
-kind: Sericve
+kind: Service
 metadata:
   name: redis 
   namespace: roboshop

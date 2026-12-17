@@ -51,6 +51,6 @@ spec:
     component: user
     tire: backend
   ports:
-    protocol: TCP
+  - protocol: TCP
     port: 8080
     targetPort: 8080               

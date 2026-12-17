@@ -48,6 +48,6 @@ spec:
     component: redis
     tire: db
   ports:
-    protocol: TCP
+  - protocol: TCP
     port: 3306
     targetPort: 3306                       
