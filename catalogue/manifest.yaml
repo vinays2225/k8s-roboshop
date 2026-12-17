@@ -18,7 +18,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLables:
+    matchLabels:
       project: roboshop
       component: catalogue
       tire: backend
@@ -40,7 +40,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: catalogue
-  lables:
+  labels:
     project: roboshop
     component: catalogue
     tire: backend
