@@ -5,8 +5,8 @@ metadata:
   namespace: roboshop
 type: Opaque
 data:
-  RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK
-  RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK
+  RABBITMQ_DEFAULT_USER: cm9ib3Nob3A=
+  RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjM=
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -32,8 +32,11 @@ spec:
         tire: db
     spec:
       containers:
-      - name: rabbitmq
-        image: rabbitmq:3.13 
+        - name: rabbitmq
+          image: rabbitmq:3.13
+          envFrom:
+            - secretRef:
+                name: rabbitmq
 ---
 apiVersion: v1
 kind: Service
@@ -50,6 +53,6 @@ spec:
     component: rabbitmq
     tire: db
   ports:
-  - protocol: TCP
-    port: 5672
-    targetPort: 5672                       
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672
