@@ -9,7 +9,7 @@ data:
   RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK
 ---
 apiVersion: apps/v1
-kind: rabbitmq
+kind: Deployment
 metadata:
   name: rabbitmq
   namespace: roboshop
