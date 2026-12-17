@@ -22,13 +22,13 @@ spec:
   selector:
     matchLabels:
       project: roboshop
-      component: redis
+      component: rabbitmq
       tire: db
   template:
     metadata:
       labels:
         project: roboshop
-        component: redis
+        component: rabbitmq
         tire: db
     spec:
       containers:
@@ -42,12 +42,12 @@ metadata:
   namespace: roboshop
   labels:
     project: roboshop
-    component: redis
+    component: rabbitmq
     tire: db
 spec:
   selector:
     project: roboshop
-    component: redis
+    component: rabbitmq
     tire: db
   ports:
   - protocol: TCP
