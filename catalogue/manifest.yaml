@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: catalogue
@@ -22,19 +22,19 @@ spec:
       project: roboshop
       component: catalogue
       tire: backend
-template:
-  metadata:
-    labels:
-      project: roboshop
-      component: catalogue
-      tire: backend
-  spec:
-    components:
-      - name: catalogue
-        image: vnreddy1234/catalogue:1.0.0
-        envFrom:
-          - configMapref:
-              name: catalogue
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: catalogue
+        tire: backend
+    spec:
+      components:
+        - name: catalogue
+          image: vnreddy1234/catalogue:1.0.0
+          envFrom:
+            - configMapref:
+                name: catalogue
 ---
 apiVersion: v1
 kind: Service
