@@ -33,7 +33,7 @@ spec:
               memory: "256Mi" 
 ---
 apiVersion: v1
-kind: Serive
+kind: Sericve
 metadata:
   name: redis 
   namespace: roboshop
@@ -43,6 +43,6 @@ spec:
     component: redis
     tire: db
   ports:
-    protocol: TCP
+  - protocol: TCP
     port: 6379
     targetPort: 6379  
