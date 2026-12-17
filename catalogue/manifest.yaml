@@ -29,12 +29,12 @@ spec:
         component: catalogue
         tire: backend
     spec:
-      components:
-        - name: catalogue
-          image: vnreddy1234/catalogue:1.0.0
-          envFrom:
-            - configMapref:
-                name: catalogue
+      containers:
+      - name: catalogue
+        image: vnreddy1234/catalogue:1.0.0
+        envFrom:
+          - configMapref:
+              name: catalogue
 ---
 apiVersion: v1
 kind: Service
