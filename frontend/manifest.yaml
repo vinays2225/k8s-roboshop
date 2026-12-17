@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: frontend
@@ -120,7 +120,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLables:
+    matchLabels:
       project: roboshop
       component: frontend
       tire: frontend
@@ -147,7 +147,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: frontend
-  lables:
+  labels:
     project: roboshop
     component: frontend
     tire: frontend

@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: user
@@ -19,7 +19,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLables:
+    matchLabels:
       project: roboshop
       component: user
       tire: backend
@@ -30,18 +30,18 @@ template:
       component: user
       tire: backend
   spec:
-    components:
+    containers:
       - name: user
         image: vnreddy1234/user:1.0.0
         envFrom:
-          - configMapref:
+          - configMapRef:
               name: user
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: user
-  lables:
+  labels:
     project: roboshop
     component: user
     tire: backend

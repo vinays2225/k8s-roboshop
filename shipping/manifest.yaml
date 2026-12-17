@@ -8,7 +8,7 @@ data:
   DB_USER: "c2hpcHBpbmc="
   DB_PASSWORD: "Um9ib1Nob3BAMQo=="
 ---
-apiVersion: apps/v1
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: shipping
@@ -31,7 +31,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLables:
+    matchLabels:
       project: roboshop
       component: shipping
       tire: backend
@@ -46,7 +46,7 @@ template:
       - name: shipping
         image: vnreddy1234/shipping:1.0.0
         envFrom:
-        - configMapref:
+        - configMapRef:
             name: shipping
         - secretRef:
             name: shipping    
@@ -55,7 +55,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: shipping
-  lables:
+  labels:
     project: roboshop
     component: shipping
     tire: backend

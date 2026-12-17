@@ -33,7 +33,7 @@ spec:
       - name: catalogue
         image: vnreddy1234/catalogue:1.0.0
         envFrom:
-          - configMapref:
+          - configMapRef:
               name: catalogue
 ---
 apiVersion: v1
