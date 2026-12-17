@@ -24,19 +24,19 @@ spec:
       project: roboshop
       component: cart
       tire: backend
-template:
-  metadata:
-    labels:
-      project: roboshop
-      component: cart
-      tire: backend
-  spec:
-    containers:
-      - name: cart
-        image: vnreddy1234/cart:1.0.0
-        envFrom:
-          - configMapRef:
-              name: cart
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: cart
+        tire: backend
+    spec:
+      containers:
+        - name: cart
+          image: vnreddy1234/cart:1.0.0
+          envFrom:
+            - configMapRef:
+                name: cart
 ---
 apiVersion: v1
 kind: Service

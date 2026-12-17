@@ -23,19 +23,19 @@ spec:
       project: roboshop
       component: user
       tire: backend
-template:
-  metadata:
-    labels:
-      project: roboshop
-      component: user
-      tire: backend
-  spec:
-    containers:
-      - name: user
-        image: vnreddy1234/user:1.0.0
-        envFrom:
-          - configMapRef:
-              name: user
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: user
+        tire: backend
+    spec:
+      containers:
+        - name: user
+          image: vnreddy1234/user:1.0.0
+          envFrom:
+            - configMapRef:
+                name: user
 ---
 apiVersion: v1
 kind: Service

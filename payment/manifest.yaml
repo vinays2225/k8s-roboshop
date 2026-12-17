@@ -38,28 +38,28 @@ spec:
       project: roboshop
       component: payment
       tire: backend
-template:
-  metadata:
-    labels:
-      project: roboshop
-      component: payment
-      tire: backend
-  spec:
-    components:
-      - name: payment
-        image: vnreddy1234/payment:1.0.0
-        envFrom:
-        - configMapRef:
-            name: payment
-        - secretRef:
-            name: payment
-        resources:
-          requests:
-            cpu: "50m"
-            memory: "128Mi"
-          limits:
-            cpu: "75m"
-            memory: "256Mi"            
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: payment
+        tire: backend
+    spec:
+      components:
+        - name: payment
+          image: vnreddy1234/payment:1.0.0
+          envFrom:
+          - configMapRef:
+              name: payment
+          - secretRef:
+              name: payment
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "75m"
+              memory: "256Mi"            
 ---
 apiVersion: v1
 kind: Service

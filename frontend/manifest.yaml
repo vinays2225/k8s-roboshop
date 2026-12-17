@@ -124,24 +124,24 @@ spec:
       project: roboshop
       component: frontend
       tire: frontend
-template:
-  metadata:
-    labels:
-      project: roboshop
-      component: frontend
-      tire: frontend
-  spec:
-    components:
-      - name: frontend
-        image: vnreddy1234/frontend:1.0.0
-        volumeMounts:
-          - name: nginx-config
-            mountPath: /etc/nginx/nginx.conf
-            subPath: nginx.conf
-  volumes:
-    - name: nginx-config
-      configMap:
-        name: frontend            
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: frontend
+        tire: frontend
+    spec:
+      components:
+        - name: frontend
+          image: vnreddy1234/frontend:1.0.0
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+    volumes:
+      - name: nginx-config
+        configMap:
+          name: frontend            
 ---
 apiVersion: v1
 kind: Service
